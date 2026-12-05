@@ -1,0 +1,96 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:ArgonCalculator"
+             x:Class="ArgonCalculator.App"
+             RequestedThemeVariant="Light">
+    <Application.DataTemplates>
+        <local:ViewLocator />
+    </Application.DataTemplates>
+
+    <Application.Styles>
+        <FluentTheme />
+
+        <Style Selector="Window">
+            <Setter Property="FontFamily" Value="fonts:FiveKa#5ka Sans Design" />
+            <Setter Property="FontWeight" Value="Normal" />
+        </Style>
+
+        <Style Selector="Button">
+            <Setter Property="FontFamily" Value="fonts:FiveKa#5ka Sans Design" />
+            <Setter Property="FontWeight" Value="Normal" />
+            <Setter Property="CornerRadius" Value="14" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="VerticalAlignment" Value="Stretch" />
+        </Style>
+
+        <Style Selector="Button.number">
+            <Setter Property="Background" Value="#FFFFFF" />
+            <Setter Property="Foreground" Value="#17263D" />
+            <Setter Property="BorderBrush" Value="#E0E8F3" />
+            <Setter Property="FontSize" Value="25" />
+        </Style>
+        <Style Selector="Button.number:pointerover">
+            <Setter Property="Background" Value="#F0F5FC" />
+            <Setter Property="BorderBrush" Value="#C9D8EC" />
+        </Style>
+        <Style Selector="Button.number:pressed">
+            <Setter Property="Background" Value="#E2ECFA" />
+        </Style>
+
+        <Style Selector="Button.function">
+            <Setter Property="Background" Value="#EAF2FF" />
+            <Setter Property="Foreground" Value="#2459A6" />
+            <Setter Property="BorderBrush" Value="#D8E6FC" />
+            <Setter Property="FontSize" Value="20" />
+        </Style>
+        <Style Selector="Button.function:pointerover">
+            <Setter Property="Background" Value="#DCEAFF" />
+            <Setter Property="BorderBrush" Value="#BBD2F5" />
+        </Style>
+        <Style Selector="Button.function:pressed">
+            <Setter Property="Background" Value="#CFE0FA" />
+        </Style>
+
+        <Style Selector="Button.operator">
+            <Setter Property="Background" Value="#DCEAFF" />
+            <Setter Property="Foreground" Value="#164F9E" />
+            <Setter Property="BorderBrush" Value="#C9DDFB" />
+            <Setter Property="FontSize" Value="30" />
+        </Style>
+        <Style Selector="Button.operator:pointerover">
+            <Setter Property="Background" Value="#C9DEFC" />
+        </Style>
+        <Style Selector="Button.operator:pressed">
+            <Setter Property="Background" Value="#B8D2F8" />
+        </Style>
+
+        <Style Selector="Button.equals">
+            <Setter Property="Background" Value="#246BE8" />
+            <Setter Property="Foreground" Value="#FFFFFF" />
+            <Setter Property="BorderBrush" Value="#246BE8" />
+            <Setter Property="FontSize" Value="30" />
+        </Style>
+        <Style Selector="Button.equals:pointerover">
+            <Setter Property="Background" Value="#185ACD" />
+            <Setter Property="BorderBrush" Value="#185ACD" />
+        </Style>
+        <Style Selector="Button.equals:pressed">
+            <Setter Property="Background" Value="#124BAF" />
+        </Style>
+
+        <Style Selector="Button.memory">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="#60728C" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="FontSize" Value="15" />
+        </Style>
+        <Style Selector="Button.memory:pointerover">
+            <Setter Property="Background" Value="#EAF2FF" />
+            <Setter Property="Foreground" Value="#2459A6" />
+        </Style>
+    </Application.Styles>
+</Application>

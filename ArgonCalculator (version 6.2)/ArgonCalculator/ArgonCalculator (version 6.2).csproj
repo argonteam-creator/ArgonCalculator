@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+	<OutputType>WinExe</OutputType>
+	<AssemblyName>ArgonCalculator</AssemblyName>
+	<RootNamespace>ArgonCalculator</RootNamespace>
+	<Title>ArgonCalculator — версия 6.2</Title>
+	<Product>ArgonCalculator (version 6.2)</Product>
+	<Description>Настольное приложение-калькулятор, разработанное на C# с использованием Avalonia UI. Проект предназначен для выполнения повседневных математических вычислений и демонстрирует применение объектно-ориентированного программирования при создании графических приложений.</Description>
+	<Company>ArgonTeam</Company>
+	<Authors>ArgonTeam</Authors>
+	<Copyright>© 2026 ArgonControl Team. Все права защищены!</Copyright>
+	<ApplicationIcon>Assets\argoncalculator.ico</ApplicationIcon>
+	<Version>6.2.0</Version>
+	<AssemblyVersion>6.2.0.0</AssemblyVersion>
+	<FileVersion>6.2.0.0</FileVersion>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+
+  <PropertyGroup>
+	<!-- Целевая платформа -->
+	<RuntimeIdentifier>win-x64</RuntimeIdentifier>
+	<!-- Встраивание .NET Runtime -->
+	<SelfContained>true</SelfContained>
+	<!-- Объединение зависимостей в один EXE -->
+	<PublishSingleFile>true</PublishSingleFile>
+	<!-- Встраивание нативных библиотек -->
+	<IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+	<!-- Создание полноценного EXE -->
+	<UseAppHost>true</UseAppHost>
+	<!-- Не удалять код, используемый через Reflection -->
+	<PublishTrimmed>false</PublishTrimmed>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.1" />
+    <!-- Condition below removes Avalonia.Diagnostics from Release output. -->
+    <PackageReference Include="Avalonia.Diagnostics" Version="11.3.23">
+      <IncludeAssets Condition="'$(Configuration)' != 'Debug'">None</IncludeAssets>
+      <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
+    </PackageReference>
+  </ItemGroup>
+</Project>

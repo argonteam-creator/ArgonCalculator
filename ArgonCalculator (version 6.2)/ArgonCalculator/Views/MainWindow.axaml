@@ -1,0 +1,121 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:ArgonCalculator.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        x:Class="ArgonCalculator.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="ArgonCalculator — версия 6.2"
+        Icon="/Assets/argoncalculator.ico"
+        Width="468"
+        Height="790"
+        MinWidth="430"
+        MinHeight="720"
+        MaxWidth="468"
+        MaxHeight="790"
+        CanResize="False"
+        Background="#F2F6FC"
+        FontFamily="fonts:FiveKa#5ka Sans Design"
+        FontWeight="Normal">
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel />
+    </Design.DataContext>
+
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto,*" Margin="20">
+        <!-- Brand header -->
+        <Grid Grid.Row="0" ColumnDefinitions="15,*" Margin="0,0,0,20">
+            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="1">
+                <TextBlock Text="ArgonCalculator" FontSize="19" FontWeight="Bold" />
+                <TextBlock Text="Версия 6.2" FontSize="13" Foreground="#73839B" Margin="10,0,0,0" />
+            </StackPanel>
+        </Grid>
+
+        <!-- Expression display -->
+        <Border Grid.Row="1" Background="#0D1D33" CornerRadius="20"
+                Padding="20,16" Height="132" Margin="0,0,0,14">
+            <Grid RowDefinitions="Auto,*">
+                <TextBlock Text="ВЫРАЖЕНИЕ" FontSize="14" FontWeight="Bold" Foreground="#8EA7C8"
+                           LetterSpacing="1" />
+                <TextBlock Grid.Row="1" Text="{Binding Calculations}"
+                           FontSize="50" Foreground="#F5F8FF"
+                           TextAlignment="Right" VerticalAlignment="Center"
+                           TextTrimming="CharacterEllipsis" />
+            </Grid>
+        </Border>
+
+        <!-- Memory controls -->
+        <Border Grid.Row="2" Background="#FFFFFF" BorderBrush="#E1E9F4"
+                BorderThickness="1" CornerRadius="20" Padding="5" Margin="0,0,0,10">
+            <Grid ColumnDefinitions="*,*,*">
+                <Button Grid.Column="0" Padding="0,10" Classes="memory" Content="MC"
+                        Command="{Binding ClearMemoryCommand}" />
+                <Button Grid.Column="1" Classes="memory" Content="MR"
+                        Command="{Binding ReadMemoryCommand}" />
+                <Button Grid.Column="2" Classes="memory" Content="MS"
+                        Command="{Binding SaveMemoryCommand}" />
+            </Grid>
+        </Border>
+
+        <!-- Function row -->
+        <Grid Grid.Row="3" ColumnDefinitions="*,*,*,*" Height="56" Margin="-4,0,-4,8">
+            <Button Grid.Column="0" Classes="function" Margin="4" Content="AC"
+                    Command="{Binding ClearAllCommand}" />
+            <Button Grid.Column="1" Classes="function" Margin="4" Content="DEL"
+                    Command="{Binding ClearCommand}" />
+            <Button Grid.Column="2" Classes="function" Margin="4" Content="x²"
+                    Command="{Binding SquareCommand}" />
+            <Button Grid.Column="3" Classes="function" Margin="4" Content="%"
+                    Command="{Binding SearchPercentCommand}" />
+        </Grid>
+
+        <!-- Numeric keypad -->
+        <Grid Grid.Row="4"
+              RowDefinitions="*,*,*,*,*"
+              ColumnDefinitions="*,*,*,*"
+              Margin="-4,-2,-4,-4">
+            <Button Grid.Row="0" Grid.Column="0" Classes="number" Margin="4"
+                    Content="7" Command="{Binding NumberCommand}" CommandParameter="7" />
+            <Button Grid.Row="0" Grid.Column="1" Classes="number" Margin="4"
+                    Content="8" Command="{Binding NumberCommand}" CommandParameter="8" />
+            <Button Grid.Row="0" Grid.Column="2" Classes="number" Margin="4"
+                    Content="9" Command="{Binding NumberCommand}" CommandParameter="9" />
+            <Button Grid.Row="0" Grid.Column="3" Classes="operator" Margin="4"
+                    Content="÷" Command="{Binding DivisionCommand}" />
+
+            <Button Grid.Row="1" Grid.Column="0" Classes="number" Margin="4"
+                    Content="4" Command="{Binding NumberCommand}" CommandParameter="4" />
+            <Button Grid.Row="1" Grid.Column="1" Classes="number" Margin="4"
+                    Content="5" Command="{Binding NumberCommand}" CommandParameter="5" />
+            <Button Grid.Row="1" Grid.Column="2" Classes="number" Margin="4"
+                    Content="6" Command="{Binding NumberCommand}" CommandParameter="6" />
+            <Button Grid.Row="1" Grid.Column="3" Classes="operator" Margin="4"
+                    Content="×" Command="{Binding MultiplicationCommand}" />
+
+            <Button Grid.Row="2" Grid.Column="0" Classes="number" Margin="4"
+                    Content="1" Command="{Binding NumberCommand}" CommandParameter="1" />
+            <Button Grid.Row="2" Grid.Column="1" Classes="number" Margin="4"
+                    Content="2" Command="{Binding NumberCommand}" CommandParameter="2" />
+            <Button Grid.Row="2" Grid.Column="2" Classes="number" Margin="4"
+                    Content="3" Command="{Binding NumberCommand}" CommandParameter="3" />
+            <Button Grid.Row="2" Grid.Column="3" Classes="operator" Margin="4"
+                    Content="−" Command="{Binding SubtractionCommand}" />
+
+            <Button Grid.Row="3" Grid.Column="0" Classes="function" Margin="4"
+                    Content="±" Command="{Binding ChangeSymbolCommand}" />
+            <Button Grid.Row="3" Grid.Column="1" Classes="number" Margin="4"
+                    Content="00" Command="{Binding NumberCommand}" CommandParameter="00" />
+            <Button Grid.Row="3" Grid.Column="2" Classes="number" Margin="4"
+                    Content="0" Command="{Binding NumberCommand}" CommandParameter="0" />
+            <Button Grid.Row="3" Grid.Column="3" Classes="operator" Margin="4"
+                    Content="+" Command="{Binding AdditionCommand}" />
+
+            <Button Grid.Row="4" Grid.Column="0" Classes="number" Margin="4"
+                    Content="." Command="{Binding NumberCommand}" CommandParameter="." />
+            <Button Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="3"
+                    Classes="equals" Margin="4"
+                    Content="=" Command="{Binding EqualsCommand}" />
+        </Grid>
+    </Grid>
+</Window>
